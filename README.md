@@ -46,12 +46,13 @@ pdftoppm -png -r 300 input.pdf <prefix_for_output>
 ```
 convert -density 150 input.pdf output_prefix-%d.png
 ```
+
 ### PDF Processing
 
 - Split a multi-page PDF to single pages:
-``pdfseparate document.pdf %d.pdf``
+  `pdfseparate document.pdf %d.pdf`
 
-- Requires _poppler_ (``brew install poppler``)
+- Requires _poppler_ (`brew install poppler`)
 
 ### Video Processing
 
@@ -243,3 +244,37 @@ Making [Obsidian](https://obsidian.md) and [Logseq](https://logseq.com) to work 
 ## Links
 
 - [nixCraft](https://www.cyberciti.biz), a generally good read for all topics dealing with Un\*x-oid OS
+
+---
+
+## The Grey Market
+
+In case you need to use archive. Use uBlock Origin with a Firefox container, in the uBlock Origin setting enable "advanced user" options.
+
+In "My Rules":
+
+```
+archive.today * 3p block
+archive.is * 3p block
+archive.ph * 3p block
+archive.md * 3p block
+archive.li * 3p block
+archive.vn * 3p block
+archive.fo * 3p block
+```
+
+In "My filters":
+
+```
+||gyrovague.com^$domain=archive.today|archive.is|archive.ph|archive.md|archive.li|archive.vn|archive.fo
+||mail.ru^$domain=archive.today|archive.is|archive.ph|archive.md|archive.li|archive.vn|archive.fo
+```
+
+You might have to add additional domains to "My Rules" in case the CAPTCHA is working no longer you have to add something similar as below to "My Rules":
+
+```
+archive.is https://www.google.com * noop
+archive.is https://www.gstatic.com/ * noop
+```
+
+To find out which domains are used open the uBlock logger and reload the CAPTCHA.
