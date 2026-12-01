@@ -278,3 +278,5 @@ archive.is https://www.gstatic.com/ * noop
 ```
 
 To find out which domains are used open the uBlock logger and reload the CAPTCHA.
+
+You might also want to setup "Enhanced Tracking Protection: Strict" in Firefox.
