@@ -19,9 +19,15 @@ __datasets/
 venv/
 .venv/
 
+# Python byte-compiled files
+__pycache__/
+*.py[codz]
+*$py.class
+
 # macOS specific
 .Trash/
 .DS_Store
+Library/Mobile\ Documents/com\~apple\~CloudDocs
 
 # macOS 27-specific directories (non-directories or files with addtional right requirements)
 Library/Developer/CoreDevice/*
@@ -29,11 +35,29 @@ Library/Application Support/FileProvider/4800914C-2F5F-472D-9A03-B028809473EC/*
 Library/Group Containers/group.com.apple.CoreSpeech/Caches/*
 Library/Group Containers/group.com.apple.secure-control-center-preferences/Library/Preferences/*
 
+# macOS: temporary files that will cause rsync iconv errors
+Library/Application Support/Claude/Cache
+Library/Application Support/Claude/Partitions
+Library/Containers/com.microsoft.Excel/Data/Library/Application Support
+Library/Containers/com.microsoft.Powerpoint/Data/Library/Application Support
+Library/Containers/com.microsoft.Word/Data/Library/Application Support
+
+
 # temporary, cache and log files (manually selected)
 Code/logs/
 .arduinoIDE/logs/
 .arduinoIDE/localization-cache/
 Library/Caches/
+Library/Logs/
 .bundle/cache/
 .cocoapods/
+
+src/SBBrowse2018/web/thumbnails/*
+src/SBBrowse2018/tmp/*
+src/SBBrowse2018/tmp.bak/*
+src/SBBrowse2018/featureFiles/*
+src/SBBBrowse2018.hist/*
+
+Library/Application Support/Claude/Code\ Cache
+
 

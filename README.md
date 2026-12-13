@@ -163,6 +163,16 @@ curl --output ~/.config/starship.toml https://raw.githubusercontent.com/elektrob
 
 - [inc_backup.sh](inc_backup.sh) is a backup script based on `rsync`
 
+- Create a `rsync` backup from macOS to Linux including character conversion:
+
+```
+/opt/homebrew/bin/rsync --archive --verbose --compress -e 'ssh -i <PATH_TO_SSH_KEY>' --exclude-from=<PATH>archive_exclusions.txt --iconv=UTF-8-MAC,UTF-8 --stats --itemize-changes <FROM_WHERE> <REMOTE_USER>@<REMOTE_SERVER>:nas_contents/<TARGET_PATH>/ 2> rsync-err.txt
+```
+
+    - `-e 'ssh -i <PATH_TO_SSH_KEY>'` is optional in case you want to use a SSH key
+    - `--iconv=UTF-8-MAC,UTF-8` is only necessary when copying from macOS to Linux, for the way back use `--iconv=UTF-8,UTF-8-MAC`
+    - `2> rsync-err.txt` is optional in case you want to track errors
+
 ## Network
 
 - `iftop` top for network traffic
